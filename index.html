@@ -117,7 +117,7 @@
       </div>
       <div class="grade-barbeiros revelar" id="gradeBarbeiros"></div>
       <p class="feedback-demo" id="favoritoFeedback" aria-live="polite"></p>
-      <p class="nota-secao revelar">A preferência fica salva apenas neste navegador (sem conta e sem envio para servidor). A disponibilidade real de cada barbeiro seria confirmada na conversa.</p>
+      <p class="nota-secao revelar">A preferência fica salva apenas neste navegador (sem conta e sem envio para servidor). No agendamento, a <strong>agenda da semana</strong> mostra os horários livres e ocupados de cada barbeiro — nesta demonstração os ocupados são fictícios; num projeto real, a agenda viria do sistema da barbearia e a confirmação final seguiria no WhatsApp.</p>
     </section>
 
     <section class="secao" id="galeria" aria-labelledby="galeriaTitulo">
@@ -416,7 +416,7 @@
         <div class="campo">
           <label for="campoProfissional">Barbeiro de preferência</label>
           <select id="campoProfissional" aria-describedby="ajudaProfissional"></select>
-          <p class="campo-ajuda" id="ajudaProfissional">Nomes fictícios, apenas para demonstrar a escolha. A disponibilidade é confirmada na conversa.</p>
+          <p class="campo-ajuda" id="ajudaProfissional">Nomes fictícios, apenas para demonstrar a escolha. Veja na agenda da semana, logo abaixo, os horários livres e ocupados do barbeiro escolhido: nesta demonstração os ocupados são fictícios; num projeto real, viriam do sistema da barbearia e a confirmação final segue no WhatsApp.</p>
           <div class="favorito-agendamento">
             <p class="favorito-status" id="favoritoStatus" aria-live="polite">Nenhum barbeiro favorito salvo neste navegador.</p>
             <div class="favorito-acoes">
@@ -425,6 +425,29 @@
             </div>
           </div>
         </div>
+        <section class="agenda-semana" aria-labelledby="agendaTitulo">
+          <div class="agenda-cabecalho">
+            <div class="agenda-intro">
+              <h3 id="agendaTitulo">Agenda da semana <span class="agenda-selo">demonstrativo</span></h3>
+              <p class="agenda-texto" id="agendaDescricao">Horários livres e ocupados de <strong id="agendaBarbeiroNome">quem você escolher</strong>. Nesta demonstração, os horários ocupados são fictícios, gerados nesta página só para mostrar como a agenda funcionaria; num projeto real, eles viriam do sistema da barbearia. Toque num horário livre para ele já entrar no agendamento.</p>
+              <p class="agenda-texto" id="agendaSemPreferencia" hidden>Sem preferência: um horário aparece <strong>livre</strong> se pelo menos um barbeiro estiver livre nele — só aparece ocupado se todos estiverem ocupados.</p>
+            </div>
+            <div class="agenda-nav">
+              <button type="button" class="botao botao-secundario botao-compacto agenda-nav-botao" id="agendaSemanaAnterior" aria-label="Ver a semana anterior">‹ Anterior</button>
+              <span class="agenda-periodo" id="agendaPeriodo" tabindex="-1" aria-live="polite"></span>
+              <button type="button" class="botao botao-secundario botao-compacto agenda-nav-botao" id="agendaSemanaProxima" aria-label="Ver a próxima semana">Próxima ›</button>
+            </div>
+          </div>
+          <ul class="agenda-legenda" aria-label="Legenda da agenda da semana">
+            <li><span class="agenda-amostra agenda-amostra-livre" aria-hidden="true"></span>Livre</li>
+            <li><span class="agenda-amostra agenda-amostra-ocupado" aria-hidden="true"></span>Ocupado demonstrativo</li>
+            <li><span class="agenda-amostra agenda-amostra-passado" aria-hidden="true"></span>Já passou</li>
+            <li><span class="agenda-amostra agenda-amostra-fechado" aria-hidden="true"></span>Fechado</li>
+          </ul>
+          <div class="agenda-grade" id="agendaGrade" role="group" aria-label="Horários livres e ocupados da semana"></div>
+          <noscript><p class="agenda-texto">Ative o JavaScript para ver a agenda demonstrativa da semana e tocar num horário livre.</p></noscript>
+          <p class="feedback-demo agenda-feedback" id="agendaFeedback" aria-live="polite"></p>
+        </section>
         <div class="campo-duplo">
           <div class="campo">
             <label for="campoData">Data preferida</label>
@@ -453,7 +476,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
           <span id="textoEnviarAgendamento">Continuar para o pagamento</span>
         </button>
-        <p class="form-nota">O horário é uma preferência: confirmamos a disponibilidade na conversa. Se o dia escolhido não tiver vaga com o barbeiro escolhido, sugerimos as opções mais próximas.</p>
+        <p class="form-nota">Escolha um horário livre na agenda da semana acima — ele já entra pré-selecionado aqui. Nesta demonstração os horários ocupados são fictícios; num projeto real a agenda viria do sistema da barbearia e a confirmação final do horário segue na conversa do WhatsApp.</p>
       </form>
     </section>
 
@@ -541,7 +564,7 @@
         </details>
         <details>
           <summary>Como funciona o agendamento pelo WhatsApp?</summary>
-          <p>Você escolhe barbeiro, serviço, dia e horário de preferência aqui na página e envia. A mensagem chega pronta no nosso WhatsApp e confirmamos a disponibilidade na conversa. Se não houver vaga no horário escolhido, sugerimos alternativas próximas.</p>
+          <p>Você escolhe o barbeiro, vê a agenda da semana dele aqui na página (horários livres e ocupados), toca num horário livre para ele já entrar no agendamento, escolhe o serviço e envia. A mensagem chega pronta no nosso WhatsApp e fazemos a confirmação final na conversa. Nesta demonstração os horários ocupados são fictícios; num projeto real, a agenda viria do sistema da barbearia.</p>
         </details>
         <details>
           <summary>Posso remarcar ou cancelar?</summary>
@@ -561,7 +584,7 @@
         </details>
         <details>
           <summary>Posso deixar meu barbeiro favorito salvo?</summary>
-          <p>Pode: nos cartões de barbeiros ou no próprio agendamento, marque o “meu barbeiro” favorito. Ele fica salvo só neste navegador e já vem pré-selecionado ao abrir o agendamento. Dá para trocar ou remover a qualquer momento, sem conta e sem envio de dados.</p>
+          <p>Pode: nos cartões de barbeiros ou no próprio agendamento, marque o “meu barbeiro” favorito. Ele fica salvo só neste navegador, já vem pré-selecionado ao abrir o agendamento e a agenda da semana já abre mostrando os horários livres e ocupados dele. Dá para trocar ou remover a qualquer momento, sem conta e sem envio de dados.</p>
         </details>
         <details>
           <summary>Vocês vendem pomada, óleo de barba e outros produtos?</summary>
