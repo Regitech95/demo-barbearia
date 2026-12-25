@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Navalha &amp; Brasa Barbearia — Corte, barba e clube de assinatura</title>
+  <meta name="description" content="Barbearia masculina com corte, barba desenhada, combos e clube de assinatura. Escolha o barbeiro, o serviço, o dia e o horário e agende pelo WhatsApp.">
+  <meta property="og:title" content="Navalha &amp; Brasa Barbearia — Corte, barba e clube de assinatura">
+  <meta property="og:description" content="Escolha o barbeiro, o serviço, o dia e o horário e agende pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23221812'/%3E%3Ctext x='50' y='67' font-size='44' text-anchor='middle' fill='%23d99a4e' font-family='Georgia,serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>try{var temaSalvo=localStorage.getItem("navalha-brasa-demo-tema");if(temaSalvo==="claro"||temaSalvo==="escuro")document.documentElement.dataset.tema=temaSalvo;}catch(e){}</script>
+  <link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!document.querySelector(".titulo-cine"))document.documentElement.classList.remove("js-anim")},2500);</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Navalha & Brasa Barbearia",
+    "description": "Barbearia masculina com corte, barba desenhada, combos e clube de assinatura mensal.",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#servicos">Pular para os serviços</a>
+
+  <div class="faixa-demo" role="note">
+    Projeto demonstrativo de portfólio — marca, preços, barbeiros e horários fictícios.
+  </div>
+  <div class="aviso-conexao" id="avisoConexao" role="status" hidden></div>
+
+  <header class="topo" id="topo">
+    <a class="logo" href="#topo" aria-label="Navalha e Brasa Barbearia — voltar ao início">
+      <span class="logo-simbolo" aria-hidden="true">N&amp;B</span>
+      <span class="logo-texto">Navalha <em>&amp; Brasa</em><small>Barbearia</small></span>
+    </a>
+    <button type="button" class="botao-tema" id="botaoTema" aria-pressed="false" aria-label="Ativar tema escuro"><span aria-hidden="true" id="iconeTema">☾</span><span id="textoTema">Tema escuro</span></button>
+    <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#clube">Clube</a>
+      <a href="#barbeiros">Barbeiros</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#fidelidade">Fidelidade</a>
+      <a href="#fila">Fila de espera</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="menu-cta" href="#agendar">Agendar horário</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitulo">
+      <div class="hero-imagem" aria-hidden="true"></div>
+      <div class="hero-conteudo">
+        <p class="hero-selo revelar">Navalha · Precisão · Estilo</p>
+        <h1 id="heroTitulo" class="revelar">Corte alinhado,<br>barba no <em>capricho</em></h1>
+        <p class="hero-texto revelar">Corte masculino, barba desenhada na navalha, combos e clube de assinatura para manter o visual sempre em dia. Escolha o barbeiro, o serviço, o dia e o horário — o agendamento é pelo WhatsApp, sem fila e sem espera.</p>
+        <div class="hero-acoes revelar">
+          <a class="botao botao-primario" href="#agendar">Agendar meu horário</a>
+          <button type="button" class="botao botao-avaliacao js-avaliacao">Avaliação gratuita do estilo — primeira visita</button>
+          <a class="botao botao-secundario" href="#servicos">Ver serviços e preços</a>
+        </div>
+        <ul class="hero-dados revelar">
+          <li><strong>Seg a sex</strong><span>9h às 20h</span></li>
+          <li><strong>Sábado</strong><span>9h às 16h</span></li>
+          <li><strong>Agendamento</strong><span>pelo WhatsApp</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="numeros revelar" aria-label="A barbearia em números">
+      <div class="numero"><strong id="num-servicos">0</strong><span>serviços no cardápio da casa</span></div>
+      <div class="numero"><strong id="num-categorias">0</strong><span>categorias de serviço</span></div>
+      <div class="numero"><strong id="num-planos">0</strong><span>planos do clube de assinatura</span></div>
+    </section>
+
+    <section class="secao" id="servicos" aria-labelledby="servicosTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Cardápio da casa</p>
+        <h2 id="servicosTitulo">Serviços e preços</h2>
+        <p>Preço e duração na frente, sem surpresa: toque em um serviço para agendar com o barbeiro da sua preferência.</p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar serviços por categoria" id="filtros"></div>
+      <p class="resultado-contagem" id="contagem" aria-live="polite"></p>
+      <div class="grade-servicos" id="gradeServicos"></div>
+      <p class="vazio" id="vazio" hidden>Nenhum serviço nesta categoria no momento.</p>
+
+      <p class="nota-secao revelar">O corte ideal depende do seu tipo de cabelo, do formato do rosto e da sua rotina. Na avaliação gratuita da primeira visita, conversamos sobre o estilo antes de passar a máquina — nenhum resultado é prometido.</p>
+    </section>
+
+    <section class="secao secao-clube" id="clube" aria-labelledby="clubeTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Clube de assinatura demonstrativo</p>
+        <h2 id="clubeTitulo">Clube Navalha &amp; Brasa</h2>
+        <p>Planos mensais fictícios para quem corta com frequência: pague a mensalidade demonstrativa e mantenha corte e barba sempre em dia. <strong>Demonstração:</strong> nenhuma cobrança recorrente real é feita nesta página.</p>
+      </div>
+      <div class="grade-clube" id="gradeClube"></div>
+      <p class="nota-secao revelar">Valores e benefícios fictícios, só para demonstrar como o clube funcionaria. Numa barbearia real, a assinatura seria cobrada por um provedor de pagamento reconhecido, com cancelamento claro e sem fidelidade escondida.</p>
+    </section>
+
+    <section class="secao" id="barbeiros" aria-labelledby="barbeirosTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Quem cuida do seu visual</p>
+        <h2 id="barbeirosTitulo">Conheça os barbeiros</h2>
+        <p>Barbeiros fictícios, só para demonstrar a escolha. Marque o seu <strong>“meu barbeiro”</strong> favorito: ele fica salvo neste navegador e já vem pré-selecionado quando você abrir o agendamento. Você pode trocar ou remover quando quiser.</p>
+      </div>
+      <div class="grade-barbeiros revelar" id="gradeBarbeiros"></div>
+      <p class="feedback-demo" id="favoritoFeedback" aria-live="polite"></p>
+      <p class="nota-secao revelar">A preferência fica salva apenas neste navegador (sem conta e sem envio para servidor). A disponibilidade real de cada barbeiro seria confirmada na conversa.</p>
+    </section>
+
+    <section class="secao" id="galeria" aria-labelledby="galeriaTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Estilos da casa</p>
+        <h2 id="galeriaTitulo">Galeria de cortes</h2>
+        <p>Referências de estilo em painéis ilustrativos. Toque em um estilo para pré-selecionar o serviço correspondente no agendamento.</p>
+      </div>
+      <div class="grade-galeria revelar">
+        <article class="cartao-galeria galeria-degrade">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Degradê navalhado</h3>
+          <p>Laterais em degradê com acabamento na navalha e topo texturizado.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="degrade-navalhado">Quero esse estilo</button>
+        </article>
+        <article class="cartao-galeria galeria-social">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Social clássico</h3>
+          <p>Laterais alinhadas na tesoura e máquina, risca marcada e acabamento limpo.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="corte-social">Quero esse estilo</button>
+        </article>
+        <article class="cartao-galeria galeria-buzz">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Buzz prático</h3>
+          <p>Máquina em altura única, contorno caprichado e zero trabalho em casa.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="buzz-maquina">Quero esse estilo</button>
+        </article>
+        <article class="cartao-galeria galeria-barba">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Barba desenhada</h3>
+          <p>Contorno desenhado na navalha, alinhamento das bochechas e do pescoço.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="barba-desenhada">Quero esse estilo</button>
+        </article>
+        <article class="cartao-galeria galeria-pompadour">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Topo alto modelado</h3>
+          <p>Volume no topo com laterais baixas, finalizado com pomada fosca.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="corte-desenho">Quero esse estilo</button>
+        </article>
+        <article class="cartao-galeria galeria-combo">
+          <span class="galeria-selo">Ilustrativo demonstrativo</span>
+          <h3>Corte + barba</h3>
+          <p>O combo completo: corte, barba desenhada e finalização na mesma visita.</p>
+          <button type="button" class="galeria-agendar" data-agendar-galeria="combo-corte-barba">Quero esse estilo</button>
+        </article>
+      </div>
+      <p class="nota-secao revelar"><strong>Imagem demonstrativa/ilustrativa:</strong> os painéis acima são gradientes e texturas gerados na própria página — não são fotos de clientes nem de cortes reais. O resultado de cada corte depende do cabelo e é conversado com o barbeiro antes de começar.</p>
+    </section>
+
+    <section class="secao" id="descobrir" aria-labelledby="quizTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Na dúvida do visual?</p>
+        <h2 id="quizTitulo">Quiz: qual corte combina com você?</h2>
+        <p>Três perguntas rápidas para sugerir um serviço, combo ou plano do clube do nosso catálogo, com preço e duração. É só um ponto de partida para a conversa com o barbeiro.</p>
+      </div>
+      <form class="quiz revelar" id="formQuiz" novalidate>
+        <fieldset class="quiz-pergunta">
+          <legend>1. Qual estilo você procura?</legend>
+          <label><input type="radio" name="quiz-estilo" value="classico"> Clássico e alinhado, para o dia a dia e o trabalho</label>
+          <label><input type="radio" name="quiz-estilo" value="moderno"> Moderno, com degradê e acabamento marcado</label>
+          <label><input type="radio" name="quiz-estilo" value="pratico"> Prático, curto e fácil de cuidar em casa</label>
+          <label><input type="radio" name="quiz-estilo" value="barba"> O foco é a barba, bem desenhada</label>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend>2. E a barba, como fica?</legend>
+          <label><input type="radio" name="quiz-barba" value="completa"> Barba completa, quero desenhar e alinhar</label>
+          <label><input type="radio" name="quiz-barba" value="contorno"> Só o contorno e o acabamento</label>
+          <label><input type="radio" name="quiz-barba" value="sem-barba"> Não uso barba</label>
+        </fieldset>
+        <fieldset class="quiz-pergunta">
+          <legend>3. Com que frequência você corta?</legend>
+          <label><input type="radio" name="quiz-frequencia" value="frequente"> Toda semana ou a cada 15 dias</label>
+          <label><input type="radio" name="quiz-frequencia" value="mensal"> Uma vez por mês</label>
+          <label><input type="radio" name="quiz-frequencia" value="ocasiao"> Só para uma ocasião especial</label>
+        </fieldset>
+        <p class="form-erro" id="quizErro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-primario">Ver minha sugestão</button>
+        <div class="quiz-resultado" id="quizResultado" aria-live="polite" hidden></div>
+        <p class="quiz-aviso">Este quiz <strong>não é diagnóstico</strong> de cabelo ou pele: ele apenas cruza suas respostas com o catálogo. O corte certo é definido na conversa com o barbeiro, olhando seu cabelo e o formato do rosto — e nenhum resultado é garantido.</p>
+      </form>
+    </section>
+
+    <section class="secao" id="produtos" aria-labelledby="produtosTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Para cuidar em casa</p>
+        <h2 id="produtosTitulo">Produtos da casa</h2>
+        <p>Catálogo fictício demonstrativo: monte sua sacola, ajuste as quantidades e finalize pela etapa de pagamento demonstrativa. <strong>Nenhuma venda real é feita nesta página</strong> e nenhum produto é enviado.</p>
+      </div>
+      <div class="produtos-barra revelar">
+        <p class="produtos-barra-texto">Retirada demonstrativa na barbearia, sem frete nesta simulação.</p>
+        <button type="button" class="botao botao-primario botao-sacola" id="botaoAbrirSacola" aria-haspopup="dialog" aria-controls="sacolaDialog">
+          Ver sacola <span class="sacola-contagem" id="sacolaContagem" aria-label="0 itens na sacola">0</span>
+        </button>
+      </div>
+      <div class="grade-produtos revelar" id="gradeProdutos"></div>
+      <p class="feedback-demo" id="produtosFeedback" aria-live="polite"></p>
+      <p class="nota-secao revelar">Produtos, marcas e preços fictícios, apenas para demonstrar a sacola. Numa loja real, estoque, entrega e pagamento seriam confirmados antes de qualquer cobrança.</p>
+    </section>
+
+    <section class="secao" id="fidelidade" aria-labelledby="fidelidadeTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Vantagens demonstrativas</p>
+        <h2 id="fidelidadeTitulo">Fidelidade e aniversário</h2>
+        <p>Simulações locais para mostrar como a barbearia poderia premiar quem volta sempre — e quem faz aniversário. Tudo fica salvo só neste navegador, sem conta e sem benefício real garantido.</p>
+      </div>
+
+      <div class="grade-vantagens">
+        <article class="painel-demo cartao-fidelidade revelar" aria-labelledby="cartaoFidelidadeTitulo">
+          <p class="vantagem-selo">Simulação local demonstrativa</p>
+          <h3 id="cartaoFidelidadeTitulo">Cartão fidelidade digital</h3>
+          <p>A cada visita simulada, adicione um carimbo. Completando os 10 espaços, aparece a recompensa fictícia da demonstração.</p>
+          <div class="cartao-fidelidade-visual" aria-hidden="true">
+            <p class="fidelidade-marca">Navalha <em>&amp; Brasa</em><small>Cartão fidelidade demonstrativo</small></p>
+            <div class="fidelidade-carimbos" id="fidelidadeCarimbos"></div>
+          </div>
+          <div class="fidelidade-progresso">
+            <div class="fidelidade-barra" role="progressbar" id="fidelidadeBarra" aria-label="Progresso do cartão fidelidade demonstrativo" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <span id="fidelidadeBarraPreenchimento"></span>
+            </div>
+            <p id="fidelidadeProgressoTexto" aria-live="polite">0 de 10 carimbos</p>
+          </div>
+          <p class="vantagem-resultado" id="fidelidadeRecompensa" aria-live="polite" hidden></p>
+          <div class="vantagem-acoes">
+            <button type="button" class="botao botao-primario" id="fidelidadeAdicionar">Adicionar carimbo (simular visita)</button>
+            <button type="button" class="botao botao-secundario" id="fidelidadeRemover">Remover carimbo</button>
+            <button type="button" class="botao botao-secundario" id="fidelidadeReiniciar">Reiniciar cartão</button>
+          </div>
+          <p class="campo-ajuda">Simulação salva apenas neste navegador: nenhum carimbo real é registrado e nenhuma recompensa real é garantida.</p>
+        </article>
+
+        <article class="painel-demo revelar" aria-labelledby="aniversarioTitulo">
+          <p class="vantagem-selo">Benefício fictício demonstrativo</p>
+          <h3 id="aniversarioTitulo">Benefício de aniversário</h3>
+          <p>Informe só o <strong>dia e o mês</strong> do seu aniversário — sem ano e sem nenhum dado sensível. Se for o mês atual ou estiver próximo (até 30 dias), mostramos o benefício fictício da demonstração.</p>
+          <form id="formAniversario" novalidate>
+            <div class="campo-duplo">
+              <div class="campo">
+                <label for="aniversarioDia">Dia do aniversário</label>
+                <input type="number" id="aniversarioDia" min="1" max="31" step="1" inputmode="numeric" placeholder="Ex.: 14" aria-describedby="aniversarioAjuda">
+              </div>
+              <div class="campo">
+                <label for="aniversarioMes">Mês do aniversário</label>
+                <select id="aniversarioMes" aria-describedby="aniversarioAjuda">
+                  <option value="">Escolha…</option>
+                  <option value="1">Janeiro</option>
+                  <option value="2">Fevereiro</option>
+                  <option value="3">Março</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Maio</option>
+                  <option value="6">Junho</option>
+                  <option value="7">Julho</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Setembro</option>
+                  <option value="10">Outubro</option>
+                  <option value="11">Novembro</option>
+                  <option value="12">Dezembro</option>
+                </select>
+              </div>
+            </div>
+            <p class="campo-ajuda" id="aniversarioAjuda">Guardamos apenas dia e mês, neste navegador. Quem nasceu em 29 de fevereiro vê o benefício em 28 de fevereiro nos anos sem dia 29, nesta demonstração.</p>
+            <p class="form-erro" id="aniversarioErro" role="alert" hidden></p>
+            <div class="vantagem-acoes">
+              <button type="submit" class="botao botao-primario">Salvar dia e mês</button>
+              <button type="button" class="botao botao-secundario" id="aniversarioRemover" hidden>Remover data salva</button>
+            </div>
+          </form>
+          <div class="vantagem-resultado" id="aniversarioResultado" aria-live="polite" hidden></div>
+          <p class="campo-ajuda">Demonstração: o benefício e o código são fictícios e nenhum benefício real é garantido.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao sobre" id="sobre" aria-labelledby="sobreTitulo">
+      <div class="sobre-painel revelar" aria-hidden="true">
+        <div class="painel-arte">
+          <svg viewBox="0 0 200 200" role="presentation" focusable="false">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="3" opacity="0.55"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+            <path d="M52 132 L138 52 L150 64 L72 142 Q58 146 52 132 Z" fill="currentColor" opacity="0.9"/>
+            <path d="M138 52 L118 74 L132 86 L150 64 Z" fill="currentColor" opacity="0.55"/>
+            <rect x="44" y="136" width="34" height="10" rx="5" transform="rotate(-38 61 141)" fill="currentColor" opacity="0.75"/>
+          </svg>
+          <p class="painel-legenda">Navalha &amp; Brasa<small>Barbearia · painel ilustrativo demonstrativo</small></p>
+        </div>
+      </div>
+      <div class="sobre-texto revelar">
+        <p class="secao-selo">Sobre a casa</p>
+        <h2 id="sobreTitulo">Tradição de barbearia,<br>hora marcada e preço claro</h2>
+        <p>A Navalha &amp; Brasa nasceu da ideia de que cuidar do visual não precisa de fila nem de espera: você agenda pelo WhatsApp, chega no seu horário e sai com corte e barba alinhados, do jeito que combinou com o barbeiro.</p>
+        <ul class="sobre-lista">
+          <li><strong>Conversa antes da máquina</strong><span>Entendemos seu estilo, sua rotina e quanto tempo você quer gastar em casa.</span></li>
+          <li><strong>Horário só seu</strong><span>Atendimento com hora marcada, sem cadeira disputada.</span></li>
+          <li><strong>Preço claro</strong><span>Você sabe o valor de cada serviço antes de agendar, sem surpresa no caixa.</span></li>
+          <li><strong>Higiene levada a sério</strong><span>Lâmina descartável trocada a cada cliente e ferramentas higienizadas entre atendimentos.</span></li>
+        </ul>
+        <a class="botao botao-primario" href="#agendar">Quero agendar</a>
+      </div>
+    </section>
+
+    <section class="secao prova" id="confianca" aria-labelledby="confiancaTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Confiança sem exagero</p>
+        <h2 id="confiancaTitulo">Como você confere antes de agendar</h2>
+        <p>Exemplo demonstrativo de prova social honesta: em vez de depoimentos inventados, esta página mostra o que dá para verificar aqui mesmo.</p>
+      </div>
+      <div class="grade-prova revelar">
+        <article class="cartao-prova"><strong>Preço e duração visíveis</strong><span>Cada serviço, combo e plano do clube mostra o valor antes do agendamento, sem surpresa no caixa.</span></article>
+        <article class="cartao-prova"><strong>Avaliação do estilo antes do corte</strong><span>A indicação do corte vem depois de olhar seu cabelo, seu rosto e sua rotina — não de um molde pronto.</span></article>
+        <article class="cartao-prova"><strong>Sem promessa milagrosa</strong><span>Cabelo e barba de cada um respondem de um jeito; nenhum resultado é garantido nesta página.</span></article>
+      </div>
+      <p class="nota-secao revelar">Espaço demonstrativo: depoimentos reais só entrariam aqui com autorização de cada cliente. Nenhum nome, avaliação ou depoimento fictício é exibido.</p>
+    </section>
+
+    <section class="secao" id="orcamento" aria-labelledby="orcamentoTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Atendimento inicial</p>
+        <h2 id="orcamentoTitulo">Monte seu orçamento em perguntas rápidas</h2>
+        <p>Conte o que você procura e escolha os serviços: montamos o resumo com o total dos preços do catálogo demonstrativo e a mensagem pronta para o WhatsApp fictício.</p>
+      </div>
+      <div class="orcamento revelar">
+        <div class="campo">
+          <label for="orcObjetivo">O que você procura?</label>
+          <select id="orcObjetivo">
+            <option value="">Escolha…</option>
+            <option value="cortar o cabelo">Cortar o cabelo</option>
+            <option value="fazer a barba">Fazer a barba</option>
+            <option value="corte e barba juntos">Corte e barba juntos</option>
+            <option value="assinar o clube mensal">Assinar o clube mensal</option>
+            <option value="ainda não sei, quero orientação">Ainda não sei, quero orientação</option>
+          </select>
+        </div>
+        <fieldset class="orc-itens">
+          <legend>Quais serviços entram no orçamento?</legend>
+          <div id="orcLista"></div>
+        </fieldset>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="orcPrazo">Quando você pretende vir?</label>
+            <select id="orcPrazo">
+              <option value="">Escolha…</option>
+              <option value="esta semana">Esta semana</option>
+              <option value="este mês">Este mês</option>
+              <option value="sem pressa, só pesquisando">Sem pressa, só pesquisando</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="orcNome">Seu nome <span class="opcional">(opcional)</span></label>
+            <input type="text" id="orcNome" autocomplete="name" placeholder="Como podemos te chamar?">
+          </div>
+        </div>
+        <div class="orc-resumo" id="orcResumo" aria-live="polite">
+          <p>Escolha pelo menos um serviço para ver o resumo e o total demonstrativo.</p>
+        </div>
+        <div class="orc-acoes">
+          <a class="botao botao-whatsapp orc-whats" id="orcWhats" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar orçamento pelo WhatsApp (fictício)</a>
+          <button type="button" class="botao botao-secundario" id="orcCopiar" disabled>Copiar resumo</button>
+        </div>
+        <p class="orc-feedback" id="orcFeedback" aria-live="polite"></p>
+        <p class="nota-secao">Orçamento demonstrativo, sem compromisso: o total soma os preços fictícios do catálogo desta página (planos do clube entram pelo valor da mensalidade). O valor final é confirmado na conversa com a barbearia.</p>
+      </div>
+    </section>
+
+    <section class="secao agendar" id="agendar" aria-labelledby="agendarTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Agende em menos de um minuto</p>
+        <h2 id="agendarTitulo">Escolha seu horário</h2>
+        <p>Selecione o barbeiro, o serviço, combo ou plano do clube, o dia e o horário de preferência e escolha como pagar. Depois, confirmamos tudo pelo WhatsApp com a mensagem pronta.</p>
+      </div>
+
+      <div class="avaliacao-destaque revelar">
+        <div>
+          <strong>Primeira visita? Comece pela avaliação gratuita do estilo</strong>
+          <span>Conversa demonstrativa de 15 minutos para entender seu cabelo, sua barba e o visual que você quer — R$ 0, sem pagamento e sem compromisso. Nenhum resultado é prometido.</span>
+        </div>
+        <button type="button" class="botao botao-avaliacao js-avaliacao">Agendar avaliação gratuita</button>
+      </div>
+
+      <div class="aviso-retorno" id="avisoRetorno" role="status" hidden>
+        <div>
+          <strong>Sugestão de retorno (demonstrativa)</strong>
+          <p id="avisoRetornoTexto"></p>
+          <p class="aviso-retorno-nota">Este aviso fica salvo só neste navegador. Nada foi enviado automaticamente.</p>
+        </div>
+        <div class="aviso-retorno-acoes">
+          <button type="button" class="botao botao-primario" id="avisoRetornoAgendar">Agendar retorno</button>
+          <button type="button" class="botao botao-secundario" id="avisoRetornoDispensar">Dispensar aviso</button>
+        </div>
+      </div>
+
+      <form class="form-agendar revelar" id="formAgendar" novalidate>
+        <div class="campo">
+          <label for="campoServico">Serviço, combo ou plano do clube</label>
+          <select id="campoServico" required aria-required="true" aria-describedby="notaAvaliacao"></select>
+          <p class="campo-ajuda" id="notaAvaliacao" hidden>Avaliação gratuita demonstrativa (R$ 0): você confirma o horário pelo WhatsApp, sem etapa de pagamento.</p>
+        </div>
+        <div class="campo">
+          <label for="campoProfissional">Barbeiro de preferência</label>
+          <select id="campoProfissional" aria-describedby="ajudaProfissional"></select>
+          <p class="campo-ajuda" id="ajudaProfissional">Nomes fictícios, apenas para demonstrar a escolha. A disponibilidade é confirmada na conversa.</p>
+          <div class="favorito-agendamento">
+            <p class="favorito-status" id="favoritoStatus" aria-live="polite">Nenhum barbeiro favorito salvo neste navegador.</p>
+            <div class="favorito-acoes">
+              <button type="button" class="botao botao-secundario botao-compacto" id="botaoMarcarFavorito">Marcar selecionado como meu barbeiro</button>
+              <button type="button" class="botao botao-secundario botao-compacto" id="botaoRemoverFavorito" hidden>Remover favorito</button>
+            </div>
+          </div>
+        </div>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="campoData">Data preferida</label>
+            <input type="date" id="campoData" required aria-required="true">
+          </div>
+          <div class="campo">
+            <label for="campoHorario">Horário preferido</label>
+            <select id="campoHorario" required aria-required="true">
+              <option value="">Escolha…</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="campoNome">Seu nome</label>
+            <input type="text" id="campoNome" autocomplete="name" placeholder="Como podemos te chamar?">
+          </div>
+          <div class="campo">
+            <label for="campoObs">Observações <span class="opcional">(opcional)</span></label>
+            <input type="text" id="campoObs" placeholder="Ex.: primeira vez, quero degradê…">
+          </div>
+        </div>
+        <p class="form-erro" id="formErro" role="alert" hidden></p>
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+        <button type="submit" class="botao botao-whatsapp" id="botaoEnviarAgendamento">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span id="textoEnviarAgendamento">Continuar para o pagamento</span>
+        </button>
+        <p class="form-nota">O horário é uma preferência: confirmamos a disponibilidade na conversa. Se o dia escolhido não tiver vaga com o barbeiro escolhido, sugerimos as opções mais próximas.</p>
+      </form>
+    </section>
+
+    <section class="secao fila" id="fila" aria-labelledby="filaTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Horário cheio? Entre na fila</p>
+        <h2 id="filaTitulo">Fila de espera com aviso</h2>
+        <p>Se o horário que você quer estiver cheio, entre na fila demonstrativa: ela fica salva neste navegador, mostra sua posição simulada e gera a mensagem pronta de aviso para o WhatsApp fictício. <strong>Nenhum aviso automático real é enviado</strong> — é só uma demonstração de como funcionaria.</p>
+      </div>
+
+      <form class="form-agendar revelar" id="formFila" novalidate>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="filaNome">Seu nome <span class="opcional">(opcional)</span></label>
+            <input type="text" id="filaNome" autocomplete="name" maxlength="80" placeholder="Como podemos te chamar?">
+          </div>
+          <div class="campo">
+            <label for="filaBarbeiro">Barbeiro desejado</label>
+            <select id="filaBarbeiro" aria-describedby="filaAjuda"></select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="filaServico">Serviço desejado</label>
+          <select id="filaServico" required aria-required="true"></select>
+        </div>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="filaData">Dia desejado</label>
+            <input type="date" id="filaData" required aria-required="true" aria-describedby="filaAjuda">
+          </div>
+          <div class="campo">
+            <label for="filaHorario">Horário desejado</label>
+            <select id="filaHorario" required aria-required="true">
+              <option value="">Escolha…</option>
+            </select>
+          </div>
+        </div>
+        <p class="campo-ajuda" id="filaAjuda">Demonstração local: a entrada na fila fica salva apenas neste navegador. Numa barbearia real, o aviso de vaga aberta chegaria pelo WhatsApp quando alguém desmarcasse.</p>
+        <p class="form-erro" id="filaErro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-primario">Entrar na fila de espera (demonstrativo)</button>
+      </form>
+      <p class="feedback-demo" id="filaFeedbackGeral" aria-live="polite"></p>
+
+      <div class="fila-status painel-demo revelar" id="filaStatus" hidden>
+        <p class="vantagem-selo">Você está na fila demonstrativa</p>
+        <h3 id="filaStatusTitulo" tabindex="-1">Sua posição na fila</h3>
+        <p class="fila-posicao" id="filaPosicao" aria-live="polite"></p>
+        <dl class="fila-detalhes" id="filaDetalhes"></dl>
+        <p class="campo-ajuda">Posição simulada neste navegador, só para demonstrar a experiência — não é uma fila real da barbearia e nenhum aviso automático real será enviado. A mensagem abaixo é o aviso pronto para você copiar ou abrir no WhatsApp fictício.</p>
+        <p class="lembrete-texto fila-mensagem" id="filaMensagem"></p>
+        <div class="vantagem-acoes">
+          <a class="botao botao-whatsapp botao-compacto" id="filaWhats" href="#" target="_blank" rel="noopener">Abrir aviso no WhatsApp (fictício)</a>
+          <button type="button" class="botao botao-secundario botao-compacto" id="filaCopiar">Copiar mensagem de aviso</button>
+          <button type="button" class="botao botao-secundario botao-compacto" id="filaSair">Sair da fila</button>
+        </div>
+        <p class="feedback-demo" id="filaFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="secao" id="horarios" aria-labelledby="horariosTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Quando estamos aqui</p>
+        <h2 id="horariosTitulo">Horários de atendimento</h2>
+      </div>
+      <div class="grade-horarios revelar">
+        <div class="cartao-horario"><strong>Segunda a sexta</strong><span>9h às 20h</span></div>
+        <div class="cartao-horario"><strong>Sábado</strong><span>9h às 16h</span></div>
+        <div class="cartao-horario"><strong>Domingo</strong><span>Fechado — dia de descansar</span></div>
+      </div>
+    </section>
+
+    <section class="secao" id="faq" aria-labelledby="faqTitulo">
+      <div class="secao-cabecalho revelar">
+        <p class="secao-selo">Antes de agendar</p>
+        <h2 id="faqTitulo">Perguntas frequentes</h2>
+      </div>
+      <div class="faq revelar">
+        <details>
+          <summary>Como funciona a avaliação gratuita da primeira visita?</summary>
+          <p>Nesta demonstração, ela é gratuita (R$ 0, sem pagamento): uma conversa rápida de 15 minutos para olhar seu cabelo e sua barba, entender o visual que você quer e indicar o corte ou combo mais adequado — sem empurrar serviço que você não precisa.</p>
+        </details>
+        <details>
+          <summary>Como funciona o clube de assinatura?</summary>
+          <p>Você escolhe um plano mensal (Essencial, Clássico ou Premium) com cortes incluídos no mês e benefícios nos demais serviços. Nesta página o clube é apenas demonstrativo: nenhuma cobrança recorrente real é feita. Numa barbearia real, a mensalidade seria cobrada por um provedor de pagamento reconhecido, com cancelamento claro.</p>
+        </details>
+        <details>
+          <summary>Como funciona o agendamento pelo WhatsApp?</summary>
+          <p>Você escolhe barbeiro, serviço, dia e horário de preferência aqui na página e envia. A mensagem chega pronta no nosso WhatsApp e confirmamos a disponibilidade na conversa. Se não houver vaga no horário escolhido, sugerimos alternativas próximas.</p>
+        </details>
+        <details>
+          <summary>Posso remarcar ou cancelar?</summary>
+          <p>Pode. Pedimos apenas que avise com pelo menos 2 horas de antecedência pelo WhatsApp, para conseguirmos oferecer o horário a outro cliente.</p>
+        </details>
+        <details>
+          <summary>Quais formas de pagamento vocês aceitam?</summary>
+          <p>Pix, cartão de crédito (parcelável) ou pagamento no local, no dia do atendimento. Você escolhe na etapa de pagamento do agendamento. Nesta demonstração, nenhum pagamento real é processado.</p>
+        </details>
+        <details>
+          <summary>De quanto em quanto tempo devo voltar?</summary>
+          <p>Depende do corte: degradê e barba desenhada costumam pedir retorno em cerca de 2 a 3 semanas; cortes clássicos aguentam perto de um mês. Na confirmação do agendamento, a página sugere um retorno em 21 dias — é só uma demonstração, nada é enviado automaticamente.</p>
+        </details>
+        <details>
+          <summary>Como funciona a fila de espera?</summary>
+          <p>Você informa nome (opcional), barbeiro, serviço e o dia e horário desejados, e entra na fila demonstrativa salva neste navegador, com posição simulada e mensagem pronta de aviso para copiar ou abrir no WhatsApp fictício. Nenhum aviso automático real é enviado nesta página; numa barbearia real, o aviso chegaria pelo WhatsApp quando abrisse uma vaga. Você pode sair da fila quando quiser.</p>
+        </details>
+        <details>
+          <summary>Posso deixar meu barbeiro favorito salvo?</summary>
+          <p>Pode: nos cartões de barbeiros ou no próprio agendamento, marque o “meu barbeiro” favorito. Ele fica salvo só neste navegador e já vem pré-selecionado ao abrir o agendamento. Dá para trocar ou remover a qualquer momento, sem conta e sem envio de dados.</p>
+        </details>
+        <details>
+          <summary>Vocês vendem pomada, óleo de barba e outros produtos?</summary>
+          <p>Nesta demonstração, sim: há um catálogo fictício com sacola, quantidades, subtotal e total, finalizando pela etapa de pagamento demonstrativa e com a mensagem pronta para o WhatsApp fictício. Nenhuma venda real é feita e nenhum produto é enviado.</p>
+        </details>
+        <details>
+          <summary>Como funcionam o cartão fidelidade e o benefício de aniversário?</summary>
+          <p>São simulações locais: o cartão fidelidade tem 10 espaços de carimbo que você adiciona ou remove para simular visitas, com recompensa fictícia ao completar; o benefício de aniversário pede só dia e mês (sem ano) e mostra um acabamento de barba demonstrativo com código fictício quando é o mês atual ou o aniversário está próximo. Nada fica registrado fora deste navegador e nenhum benefício real é garantido.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-logo">Navalha <em>&amp; Brasa</em></p>
+    <p>Barbearia masculina — corte, barba, clube de assinatura, produtos e fidelidade com hora marcada.</p>
+    <p class="rodape-demo">Projeto demonstrativo de portfólio — marca, preços, horários, barbeiros, produtos, benefícios e contato fictícios.</p>
+  </footer>
+
+  <a class="whatsapp-flutuante" href="#agendar" aria-label="Ir para o agendamento pelo WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <nav class="barra-mobile" aria-label="Ações rápidas">
+    <a class="barra-mobile-principal" href="#agendar">Agendar horário</a>
+    <a class="barra-mobile-secundario" href="#clube">Ver o clube</a>
+  </nav>
+
+  <!-- Sacola de produtos demonstrativa: nenhuma venda real é feita. -->
+  <dialog class="sacola-dialog" id="sacolaDialog" aria-labelledby="sacolaTitulo" aria-describedby="sacolaAviso">
+    <div class="sacola-caixa">
+      <button type="button" class="pgto-fechar" id="sacolaFechar" aria-label="Fechar sacola">✕</button>
+      <h2 id="sacolaTitulo" tabindex="-1">Sua sacola</h2>
+      <p class="pgto-aviso" id="sacolaAviso" role="note"><strong>Demonstração:</strong> produtos e preços fictícios. Nenhuma venda real é feita, nenhum pagamento real é processado e nenhum produto é enviado.</p>
+      <div class="sacola-itens" id="sacolaItens"></div>
+      <p class="sacola-vazia" id="sacolaVazia">Sua sacola está vazia. Adicione um produto do catálogo demonstrativo para começar.</p>
+      <dl class="sacola-totais" id="sacolaTotais" hidden>
+        <div><dt>Subtotal</dt><dd id="sacolaSubtotal">R$ 0,00</dd></div>
+        <div><dt>Retirada na barbearia (demonstrativo)</dt><dd>Grátis</dd></div>
+        <div class="sacola-total"><dt>Total demonstrativo</dt><dd id="sacolaTotal">R$ 0,00</dd></div>
+      </dl>
+      <p class="feedback-demo" id="sacolaFeedback" aria-live="polite"></p>
+      <button type="button" class="botao botao-primario sacola-finalizar" id="sacolaFinalizar" disabled>Finalizar compra (demonstração)</button>
+      <a class="botao botao-whatsapp botao-compacto sacola-whats" id="sacolaWhats" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar sacola pelo WhatsApp (fictício)</a>
+      <button type="button" class="botao botao-secundario botao-compacto" id="sacolaContinuar">Continuar vendo produtos</button>
+    </div>
+  </dialog>
+
+<!-- Etapa de pagamento demonstrativa: nenhum pagamento real é processado nesta página. -->
+<dialog class="pgto-modal" id="pgto-modal" aria-labelledby="pgto-titulo" aria-describedby="pgto-aviso">
+  <div class="pgto-caixa">
+    <button type="button" class="pgto-fechar" id="pgto-fechar" aria-label="Fechar pagamento">✕</button>
+
+    <div id="pgto-etapa">
+      <h2 id="pgto-titulo" tabindex="-1">Pagamento</h2>
+      <p class="pgto-aviso" id="pgto-aviso" role="note">⚠️ <strong>Demonstração:</strong> nenhum pagamento real é processado aqui e nenhuma cobrança recorrente do clube é criada. Não digite dados reais de cartão — use apenas os dados de teste indicados.</p>
+      <p class="pgto-total-linha">Total a pagar <strong id="pgto-total">R$ 0,00</strong></p>
+
+      <fieldset class="pgto-opcoes">
+        <legend>Como você quer pagar?</legend>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="pix" checked> <span><strong>Pix</strong><small>Aprovação imediata (demonstrativo)</small></span></label>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="cartao"> <span><strong>Cartão de crédito</strong><small>Parcele em até 6x (demonstrativo)</small></span></label>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="local"> <span><strong>Pagar no local</strong><small>Você paga na barbearia, no dia do atendimento.</small></span></label>
+      </fieldset>
+
+      <div class="pgto-painel" id="pgto-painel-pix">
+        <canvas id="pgto-qr" width="168" height="168" role="img" aria-label="QR Code ilustrativo de demonstração, sem valor de pagamento"></canvas>
+        <p class="pgto-qr-legenda">QR Code ilustrativo — não é um código de pagamento válido.</p>
+        <label class="pgto-campo">Pix copia e cola (fictício)
+          <span class="pgto-copia">
+            <input type="text" id="pgto-codigo-pix" readonly value="00020126DEMONSTRACAO-SEM-VALOR-NAO-PAGUE5204000053039865802BR6304DEMO">
+            <button type="button" id="pgto-copiar">Copiar</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="pgto-painel" id="pgto-painel-cartao" hidden>
+        <p class="pgto-dica">Para testar, use o cartão fictício <strong>4242 4242 4242 4242</strong>, qualquer nome, validade futura e CVV de 3 dígitos. Os dados ficam só nesta tela: nada é enviado nem armazenado.</p>
+        <label class="pgto-campo">Número do cartão
+          <input type="text" id="pgto-cartao-numero" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19">
+        </label>
+        <label class="pgto-campo">Nome impresso no cartão
+          <input type="text" id="pgto-cartao-nome" autocomplete="off" placeholder="Nome de teste">
+        </label>
+        <div class="pgto-duplo">
+          <label class="pgto-campo">Validade (MM/AA)
+            <input type="text" id="pgto-cartao-validade" inputmode="numeric" autocomplete="off" placeholder="12/30" maxlength="5">
+          </label>
+          <label class="pgto-campo">CVV
+            <input type="text" id="pgto-cartao-cvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4">
+          </label>
+        </div>
+        <label class="pgto-campo">Parcelas
+          <select id="pgto-parcelas"></select>
+        </label>
+      </div>
+
+      <div class="pgto-painel" id="pgto-painel-local" hidden>
+        <p>Você paga na barbearia, no dia do atendimento. Aceitamos Pix, cartão e dinheiro no ato — esta opção só registra a sua preferência no pedido demonstrativo.</p>
+      </div>
+
+      <p class="pgto-erro" id="pgto-erro" role="alert" hidden></p>
+      <button type="button" class="pgto-confirmar" id="pgto-confirmar">Confirmar pagamento (demonstração)</button>
+    </div>
+
+    <div id="pgto-confirmacao" hidden>
+      <p class="pgto-check" aria-hidden="true">✓</p>
+      <h2 id="pgto-confirmacao-titulo" tabindex="-1">Pedido demonstrativo confirmado!</h2>
+      <p class="pgto-aviso" id="pgto-confirmacao-aviso" role="note">Isto foi uma simulação: <strong>nenhum pagamento foi processado</strong> e nenhum pedido real foi enviado.</p>
+      <dl class="pgto-resumo">
+        <div><dt>Número do pedido</dt><dd id="pgto-numero-pedido">DEMO-000000</dd></div>
+        <div><dt>Forma de pagamento</dt><dd id="pgto-forma-resumo">—</dd></div>
+        <div><dt>Total</dt><dd id="pgto-total-resumo">—</dd></div>
+      </dl>
+
+      <div class="lembrete" id="lembrete">
+        <h3>Lembrete do seu horário</h3>
+        <p class="lembrete-nota">Mensagem pronta de lembrete (demonstrativa): nada é enviado automaticamente. Você pode copiar o texto ou abrir o WhatsApp fictício desta demonstração para ver como ficaria.</p>
+        <p class="lembrete-texto" id="lembrete-texto">—</p>
+        <div class="lembrete-acoes">
+          <a class="pgto-confirmar pgto-whats lembrete-whats" id="lembrete-whats" href="#" target="_blank" rel="noopener">Abrir lembrete no WhatsApp (fictício)</a>
+          <button type="button" class="pgto-secundario" id="lembrete-copiar">Copiar texto do lembrete</button>
+        </div>
+        <p class="lembrete-feedback" id="lembrete-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="lembrete retorno" id="retorno">
+        <h3>Lembrete de retorno (demonstrativo)</h3>
+        <p class="lembrete-nota">Sugestão de retorno em 21 dias, com a data já calculada — tempo típico para o degradê e a barba pedirem manutenção. É só uma demonstração: <strong>nada é enviado automaticamente</strong> e nenhum compromisso é criado. A última visita fica salva apenas neste navegador para mostrar o aviso quando você voltar.</p>
+        <p class="lembrete-texto" id="retorno-texto">—</p>
+        <div class="lembrete-acoes">
+          <a class="pgto-confirmar pgto-whats lembrete-whats" id="retorno-whats" href="#" target="_blank" rel="noopener">Abrir retorno no WhatsApp (fictício)</a>
+          <button type="button" class="pgto-secundario" id="retorno-copiar">Copiar texto do retorno</button>
+        </div>
+        <p class="lembrete-feedback" id="retorno-feedback" aria-live="polite"></p>
+      </div>
+      <button type="button" class="pgto-confirmar pgto-whats" id="pgto-enviar-whats">Enviar também pelo WhatsApp</button>
+      <button type="button" class="pgto-secundario" id="pgto-novo">Fazer novo pedido</button>
+      <button type="button" class="pgto-secundario" id="pgto-fechar-2">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
