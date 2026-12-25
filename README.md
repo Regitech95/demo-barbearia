@@ -54,6 +54,12 @@ python3 -m http.server 8000
 # depois acesse http://localhost:8000
 ```
 
+## Pagar agora ou no dia + área do profissional (demonstrativo)
+
+No agendamento, o cliente escolhe **pagar agora** (Pix/cartão demonstrativo no site) ou **pagar no dia** do atendimento (confirmação direta, sem etapa de pagamento); a escolha aparece no resumo, na confirmação e na mensagem do WhatsApp fictício. Itens gratuitos (R$ 0) não mostram essa escolha.
+
+A seção **“Meu dia”** demonstra a área do profissional: agenda do dia organizada a partir dos mesmos horários ocupados demonstrativos da agenda da semana (cliente e serviço fictícios por horário), lembrete do próximo atendimento, produtos vendidos pelo site no dia (fictícios) e totais do dia (serviços, já pago agora, a receber no dia, produtos e total), com navegação entre profissionais e dias. Num projeto real, essa área teria login do profissional e dados vindos do sistema da casa.
+
 ## Pagamento (demonstrativo)
 
 A página tem uma etapa de pagamento no fechamento, com três opções:
@@ -82,5 +88,5 @@ demo-barbearia/
 ├── index.html      # página completa
 ├── estilo.css      # identidade visual escura premium (couro/madeira/âmbar), responsivo
 ├── script.js       # serviços, clube, barbeiros/favorito, agenda da semana demonstrativa, galeria, quiz, produtos/sacola, fidelidade/aniversário, orçamento, agendamento e fila de espera
-└── sw.js           # cache versionado do essencial, v3 (internet fraca/offline)
+└── sw.js           # cache versionado do essencial, v4 (internet fraca/offline)
 ```

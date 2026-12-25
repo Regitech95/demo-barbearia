@@ -1,7 +1,7 @@
 // Navalha & Brasa Barbearia (demonstração) — cache para internet fraca/offline.
 // Guarda só o essencial da própria página, neste aparelho.
 // Para atualizar o conteúdo guardado, troque a versão abaixo.
-const CACHE = "navalha-brasa-barbearia-demo-v3";
+const CACHE = "navalha-brasa-barbearia-demo-v4";
 const ESSENCIAIS = [
   "./",
   "index.html",
